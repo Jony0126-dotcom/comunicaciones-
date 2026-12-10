@@ -1,0 +1,43 @@
+========================================
+  Micrófono / cámara en el TELÉFONO
+========================================
+
+Los navegadores móviles BLOQUEAN mic y cámara en HTTP
+(http://192.168...). Solo los permiten en HTTPS o localhost.
+
+SOLUCIÓN PRINCIPAL (ya en el servidor)
+--------------------------------------
+1. node server.js
+   (hace falta OpenSSL en el PATH; con Git for Windows suele bastar)
+
+2. El servidor levanta:
+   - http://localhost:8080   (usa esto en la PC)
+   - https://TU-IP:8443      (usa esto en el teléfono)
+
+3. En el teléfono abre la URL https://...
+4. Acepta el aviso de certificado:
+   Chrome → Avanzado → Continuar / visitar el sitio
+5. Crea o únete a sala → debe pedir micrófono/cámara
+
+
+PLAN B – Flag Chrome Android
+----------------------------
+chrome://flags/#unsafely-treat-insecure-origin-as-secure
+Activa y pon exactamente: http://192.168.X.X:8080
+Reinicia Chrome.
+
+
+PLAN C – Túnel (casi siempre funciona)
+--------------------------------------
+Con node server.js corriendo:
+  npx localtunnel --port 8080
+Abre en el móvil la URL https://....loca.lt
+
+
+.EXE
+----
+npm install -g pkg
+npm run build
+Deja index.html junto al .exe.
+Si usas HTTPS, copia también la carpeta certs/ junto al .exe
+(o genera el cert la primera vez con OpenSSL instalado).

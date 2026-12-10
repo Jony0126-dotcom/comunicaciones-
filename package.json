@@ -1,0 +1,19 @@
+{
+  "name": "comunicaciones-p2p",
+  "version": "1.0.0",
+  "description": "Comunicación P2P Radio, Morse, Texto y Video – servidor local",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "pkg . --targets node18-win-x64 --output Comunicaciones.exe"
+  },
+  "pkg": {
+    "assets": [
+      "index.html"
+    ],
+    "outputPath": "."
+  },
+  "author": "",
+  "license": "MIT"
+}
